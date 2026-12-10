@@ -8,6 +8,8 @@ public class EnemyController : MonoBehaviour
     private Rigidbody2D enemyRb;
     private Vector2 moveDirection;
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
+    private Vector2 lastSeenPosition;
+    private bool hasLastSeenPosition = false;
     public bool CanMove { get; set; } = true;
 
     private void Awake()
@@ -25,13 +27,32 @@ public class EnemyController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (player == null || !CanMove || !CanSeePlayer())
+        if (player == null || !CanMove)
         {
             enemyRb.linearVelocity = Vector2.zero;
             return;
         }
 
-        moveDirection = ((Vector2)player.position - enemyRb.position).normalized;
+        if (CanSeePlayer())
+        {
+            lastSeenPosition = player.position;
+            hasLastSeenPosition = true;
+        }
+
+        if (!hasLastSeenPosition)
+        {
+            enemyRb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        if (Vector2.Distance(enemyRb.position, lastSeenPosition) < 0.1f)
+        {
+            hasLastSeenPosition = false;
+            enemyRb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        moveDirection = (lastSeenPosition - enemyRb.position).normalized;
         enemyRb.linearVelocity = moveDirection * moveSpeed;
 
         if (moveDirection != Vector2.zero)
@@ -39,6 +60,7 @@ public class EnemyController : MonoBehaviour
             FacingDirection = moveDirection;
         }
     }
+
     private bool CanSeePlayer()
     {
         RaycastHit2D linhaVisao = Physics2D.Linecast(transform.position, player.transform.position, wallLayer);
