@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    private int life = 5;
+    [SerializeField] private int life = 5;
     public void TakeDamage(int damage)
     {
         life -= damage;

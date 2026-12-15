@@ -16,6 +16,16 @@ public class EnemyController : MonoBehaviour
     private void Awake()
     {
         enemyRb = GetComponent<Rigidbody2D>();
+
+        if (player == null)
+        {
+            GameObject playerObject = GameObject.FindWithTag("Player");
+
+            if (playerObject != null)
+            {
+                player = playerObject.transform;
+            }
+        }
     }
 
     private void Start()
