@@ -5,6 +5,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private Transform player;
     [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private float stopDistance = 0.9f;
     private Rigidbody2D enemyRb;
     private Vector2 moveDirection;
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
@@ -37,6 +38,15 @@ public class EnemyController : MonoBehaviour
         {
             lastSeenPosition = player.position;
             hasLastSeenPosition = true;
+
+            Vector2 toPlayer = lastSeenPosition - enemyRb.position;
+
+            if (toPlayer.magnitude <= stopDistance)
+            {
+                enemyRb.linearVelocity = Vector2.zero;
+                FacingDirection = toPlayer.normalized;
+                return;
+            }
         }
 
         if (!hasLastSeenPosition)
