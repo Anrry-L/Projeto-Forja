@@ -1,0 +1,66 @@
+﻿================================================================================
+DIÁRIO DE BORDO - ENTRADA 01
+Reunião inicial: definição do jogo e da equipe
+================================================================================
+
+Data: 25/11/2026 às 23:00
+Tipo: Reunião
+Duração: 45 minutos
+Participantes: Anrry, Eric, Lucas, Gabriel
+Ausentes: Jhorge
+Registro: Ata feita em um Google Forms
+
+Foram definidos a temática e o gênero do jogo base, apresentadas algumas
+mecânicas e conceitos do universo, organizados os locais de armazenamento,
+acordada a rotina de sprints e distribuídas as responsabilidades.
+
+
+1. CONCEITO DO JOGO
+-------------------
+- Gênero: Roguelite
+- Perspectiva: Top-down 2D
+- Engine: Unity
+- Linguagem: C#
+
+
+2. UNIVERSO E TEMÁTICA
+----------------------
+Um mundo pós-apocalíptico, tendo como exemplo a vibe do mundo de Zelda.
+- Estruturas absurdas, sejam altas ou estranhas
+- Elementos tribais
+- Ilhas de pedra flutuantes
+- Presença de magia
+- Principal destaque: muitos detalhes do universo
+
+
+3. APRESENTAÇÕES
+----------------
+- Mecânicas: foi apresentada parte das mecânicas já existentes no jogo
+  (registradas no chat de programação no Claude)
+- Universo: foram apresentados conceitos do universo (chat “Propósito do
+  ambiente”)
+
+
+4. ORGANIZAÇÃO E ARMAZENAMENTO
+------------------------------
+- Google Drive criado para manter tudo organizado na nuvem
+- Muito do conteúdo também ficará direto no servidor do Discord, para que
+  qualquer pessoa veja facilmente no momento em que for adicionado
+
+
+5. ROTINA DE SPRINTS
+--------------------
+- Frequência: Quinzenal
+- Duração: 20 a 25 minutos
+- Motivo: No começo do desenvolvimento não haverá tantas demandas
+
+
+6. EQUIPE E RESPONSABILIDADES
+-----------------------------
+- Anrry: Programação | Grande parte do desenvolvimento
+- Gabriel: Programação | Grande parte do desenvolvimento
+- Eric: Arte (visual arts) | Artes do jogo, com foco em concepts e design de
+  mundo
+- Jhorge: Arte (pixel art) | Artes do jogo, principalmente os sprites
+- Lucas: Áudio | OST do jogo, utilizando também SFX gratuitos encontrados na
+  internet

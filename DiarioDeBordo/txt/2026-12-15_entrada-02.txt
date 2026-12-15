@@ -1,0 +1,72 @@
+﻿================================================================================
+DIÁRIO DE BORDO - ENTRADA 02
+Objetivo do jogo: entrar na FORJA e plano da demo
+================================================================================
+
+Data: 15/12/2026 às 05:00
+Tipo: Planejamento
+Participantes: Anrry, Eric, Lucas
+Registro: Conversa informal com Eric e Lucas, que estavam online; será repassada
+    à equipe na reunião de 16/12/2026
+
+Foi definido que o objetivo do jogo é fazer a equipe entrar na FORJA Game
+Studio. O plano é mostrar uma demo ao Erick, dono da FORJA, até meados de
+janeiro de 2027, antes do processo seletivo.
+
+
+1. OBJETIVO DO PROJETO
+----------------------
+- O jogo tem como objetivo fazer a equipe entrar na FORJA Game Studio
+- O Anrry conversou com o Erick (dono da FORJA) sobre como mostrar o projeto
+- Erick pediu que o material seja enviado pelo Instagram, mesmo feio ou
+  incompleto, para ele ter uma noção
+- O processo seletivo abre em janeiro de 2027; mostrar antes dá uma vantagem
+  sobre os outros candidatos
+
+
+2. PEDIDOS À EQUIPE
+-------------------
+- Lucas: Trilha sonora | Trilha para a fase 1
+- eric: Concept art / pixel art | Sprites do player e dos inimigos (no mínimo)
+- Jhorge: Pixel art | A repassar na reunião (sprites do player e dos inimigos)
+
+
+3. ESTADO ATUAL DO JOGO
+-----------------------
+- Player: movimento com corrida, ataque com cooldown, vida, knockback e
+  invencibilidade
+- Inimigo (1 tipo): persegue, desvia de paredes, vai até a última posição vista,
+  ataca e tem vida
+- Coração que cura o player
+- Uma única cena (SampleScene)
+
+
+4. META DA DEMO (MEADOS DE JANEIRO DE 2027)
+-------------------------------------------
+Uma fatia vertical curta e jogável, com identidade própria, em vez de muitas
+mecânicas.
+- Loop de 3 salas com contador de inimigos e porta
+- Sem boss ou mini-boss por enquanto
+- Tela de vitória, tela de morte e menu inicial
+- Interface da vida (corações na tela)
+- Integração dos sprites e animações do player e dos inimigos
+- Tileset do cenário (ainda não pedido à equipe)
+- Trilha da fase 1 em loop e SFX básicos
+- Feedback visual: flash de dano, tremor de câmera e partículas
+- Vídeo de gameplay de 30 a 60 segundos para enviar ao Erick
+
+
+5. SUGESTÃO DE CRONOGRAMA
+-------------------------
+- Até o fim de dezembro: Loop de 3 salas
+- Primeira semana de janeiro: Integrar arte e áudio entregues (prazo sugerido
+  para a equipe: 5 de janeiro)
+- Segunda semana de janeiro: Polimento, correção de bugs e gravação do vídeo
+
+
+6. FORA DO ESCOPO DA DEMO
+-------------------------
+- Itens e upgrades
+- Vários biomas
+- Inventário
+- Sistema de save
