@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -17,16 +20,36 @@ public class PlayerHealth : MonoBehaviour
     private Animator animator;
     private PlayerAttack playerAttack;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private Image[] hearts;
 
     // 2. Awake: busca os componentes uma única vez
     private void Awake()
-    { 
+    {
         playerAttack = GetComponent<PlayerAttack>();
         controller = GetComponent<PlayerController>();
         spriteR = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
     }
 
+    private void Start()
+    {
+        UpdateHearts();
+    }
+
+    private void UpdateHearts()
+    {
+        for (int i = 0; i < hearts.Length; i++)
+        {
+            if (i < life)
+            {
+                hearts[i].color = Color.white;                   
+            }
+            else
+            {
+                hearts[i].color = new Color(1f, 1f, 1f, 0.25f);
+            }
+        }
+    }
     private IEnumerator InvincibilityRoutine()
     {
         isInvincible = true;
@@ -50,6 +73,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         life = Mathf.Max(life - damage, minLife);
+        UpdateHearts();
         Debug.Log("Player recebeu um hit! Vida atual: " + life);
 
         if (life <= 0)
@@ -72,6 +96,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         life = Mathf.Min(life + heal, maxLife);
+        UpdateHearts();
         Debug.Log("Player curou " + heal + " de vida | Vida atual: " + life);
         return true;
 
