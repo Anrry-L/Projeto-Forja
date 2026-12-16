@@ -1177,7 +1177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c08b81d73b3fe846ae927d2d3b9de46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  life: 5
+  life: 3
   minLife: 0
   maxLife: 5
   blinkTime: 0.1
@@ -1412,7 +1412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 1801725808953492638, guid: 1fba2a317e36d0c41b536eb18665f729, type: 3}
   playerPosition: {fileID: 90211344}
-  enemyCount: 3
+  enemyCount: 1
   areaMin: {x: -10, y: -7}
   areaMax: {x: 10, y: 10}
   wallLayer:
