@@ -23,7 +23,9 @@ public class EnemyAttack : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!isAttacking && FindPlayer() != null)
+        PlayerHealth player = FindPlayer();
+
+        if (!isAttacking && player != null && !player.IsDead)
         {
             StartCoroutine(AttackRoutine());
         }

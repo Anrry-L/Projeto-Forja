@@ -4,6 +4,7 @@ public class EnemyController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private Transform player;
+    private PlayerHealth playerHealth;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private float stopDistance = 0.9f;
     private Rigidbody2D enemyRb;
@@ -26,6 +27,10 @@ public class EnemyController : MonoBehaviour
                 player = playerObject.transform;
             }
         }
+        if (player != null)
+        {
+            playerHealth = player.GetComponent<PlayerHealth>();
+        }
     }
 
     private void Start()
@@ -38,7 +43,8 @@ public class EnemyController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (player == null || !CanMove)
+
+        if (player == null || playerHealth == null || !CanMove || playerHealth.IsDead)
         {
             enemyRb.linearVelocity = Vector2.zero;
             return;

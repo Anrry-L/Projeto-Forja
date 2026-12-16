@@ -8,7 +8,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float blinkTime;
     [SerializeField] private float invincibilityDuration = 2f;
 
-    private bool isDead = false;
+    public bool IsDead { get; private set; } = false;
     private bool isInvincible = false;
 
     // 1. Campos: existem enquanto o objeto existir
@@ -44,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage, Vector2 knockback)
     {
-        if (isDead || damage <= 0 || isInvincible)
+        if (IsDead || damage <= 0 || isInvincible)
         {
             return;
         }
@@ -66,7 +66,7 @@ public class PlayerHealth : MonoBehaviour
     public bool HealPlayer(int heal)
     {
 
-        if (isDead || heal <= 0 || life >= maxLife)
+        if (IsDead || heal <= 0 || life >= maxLife)
         {
             return false; 
         }
@@ -79,12 +79,12 @@ public class PlayerHealth : MonoBehaviour
 
     public void Die()
     {
-        if (isDead)
+        if (IsDead)
         {
             return;
         }
 
-        isDead = true;
+        IsDead = true;
         Debug.Log("Player morreu!");
 
         if (controller != null)
