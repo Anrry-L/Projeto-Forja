@@ -82,6 +82,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   attackCooldown: 1
   knockbackSpeed: 25
+  yellowBlinkTime: 0.5
   attackDamage: 1
   playerLayer:
     serializedVersion: 2

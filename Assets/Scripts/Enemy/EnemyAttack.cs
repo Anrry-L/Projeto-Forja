@@ -5,6 +5,7 @@ public class EnemyAttack : MonoBehaviour
 {
     [SerializeField] private float attackCooldown = 0.5f;
     [SerializeField] private float knockbackSpeed = 1f;
+    [SerializeField] private float yellowBlinkTime = 0.03f;
     private Rigidbody2D enemyRb;
     private bool isAttacking = false;
     [SerializeField] private int attackDamage = 1;
@@ -13,12 +14,15 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private Vector2 attackSize = new Vector2(1f, 1f);
     [SerializeField] private float idleTime = 1f;
     [SerializeField] private float attackTime = 0.7f;
+    [SerializeField] private BoxCollider2D playerHitBox;
     private EnemyController controller;
+    private SpriteRenderer spriteR;
 
     void Start()
     {
         controller = GetComponent<EnemyController>();
         enemyRb = GetComponent<Rigidbody2D>();
+        spriteR = GetComponent<SpriteRenderer>();
     }
 
     private void FixedUpdate()
@@ -36,7 +40,10 @@ public class EnemyAttack : MonoBehaviour
         isAttacking = true;
         controller.CanMove = false;
 
+        spriteR.color = Color.yellow;
         yield return new WaitForSeconds(attackTime);
+        spriteR.color = Color.white;
+        
         Attack();
 
         yield return new WaitForSeconds(idleTime);
@@ -63,12 +70,15 @@ public class EnemyAttack : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            if (hit.TryGetComponent(out PlayerHealth playerHealth))
+            if (hit.TryGetComponent(out playerHitBox))
             {
-                return playerHealth;
+                Debug.Log("Encostou no box collider2d do player");
+                if (hit.TryGetComponent(out PlayerHealth playerHealth))
+                {
+                    return playerHealth;
+                }
             }
         }
-
         return null;
     }
 
