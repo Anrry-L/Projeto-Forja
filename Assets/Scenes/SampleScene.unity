@@ -1256,6 +1256,7 @@ MonoBehaviour:
   minLife: 0
   maxLife: 5
   blinkTime: 0.1
+  redBlinkTime: 0.08
   invincibilityDuration: 1.5
   gameManager: {fileID: 1275881592}
   hearts:

@@ -1,6 +1,4 @@
-using System;
 using System.Collections;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +7,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int life = 5;
     [SerializeField] private int minLife, maxLife;
     [SerializeField] private float blinkTime;
+    [SerializeField] private float redBlinkTime;
     [SerializeField] private float invincibilityDuration = 2f;
 
     public bool IsDead { get; private set; } = false;
@@ -54,6 +53,10 @@ public class PlayerHealth : MonoBehaviour
     {
         isInvincible = true;
 
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(redBlinkTime);
+        Time.timeScale = 1f;
+
         for (float i = 0; i < invincibilityDuration; i += blinkTime * 2)
         {
             spriteR.enabled = false;
@@ -65,6 +68,13 @@ public class PlayerHealth : MonoBehaviour
         isInvincible = false;
     }
 
+    private IEnumerator RedBlinkRoutine()
+    {
+        spriteR.color = Color.red;
+        yield return new WaitForSecondsRealtime(redBlinkTime);
+        spriteR.color = Color.white;
+    }
+
     public void TakeDamage(int damage, Vector2 knockback)
     {
         if (IsDead || damage <= 0 || isInvincible)
@@ -73,6 +83,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         life = Mathf.Max(life - damage, minLife);
+        StartCoroutine(RedBlinkRoutine());
         UpdateHearts();
         Debug.Log("Player recebeu um hit! Vida atual: " + life);
 

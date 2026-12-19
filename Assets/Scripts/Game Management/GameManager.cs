@@ -12,8 +12,11 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    
-    
+    private void Awake()
+    {
+        Time.timeScale = 1f;
+    }
+
     public void RestartGameAfterDead()
     {
         StartCoroutine(RestartDeadRoutine());
