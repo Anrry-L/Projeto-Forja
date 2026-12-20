@@ -77,7 +77,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage, Vector2 knockback)
     {
-        if (IsDead || damage <= 0 || isInvincible)
+        if (IsDead || damage <= 0 || isInvincible || controller.IsDashing)
         {
             return;
         }
