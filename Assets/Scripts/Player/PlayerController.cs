@@ -40,11 +40,13 @@ public class PlayerController : MonoBehaviour
     }
 
     void FixedUpdate()
-{
-    if (isKnockedBack || IsDashing)
+    {
+        if (isKnockedBack || IsDashing)
+        {
+            return;
+        }
 
         playerRb.linearVelocity = movementDirection * moveSpeed;
-
     }
 
     public void ApplyKnockback(Vector2 knockback)

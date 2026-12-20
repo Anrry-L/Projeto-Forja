@@ -1302,6 +1302,9 @@ MonoBehaviour:
   moveSpeed: 5
   runMultiplier: 1.5
   knockbackDuration: 0.12
+  dashSpeed: 15
+  dashDuration: 0.15
+  dashCooldown: 0.8
 --- !u!114 &90211352
 MonoBehaviour:
   m_ObjectHideFlags: 0
