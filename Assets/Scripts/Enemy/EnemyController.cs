@@ -7,6 +7,7 @@ public class EnemyController : MonoBehaviour
     private PlayerHealth playerHealth;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private float stopDistance = 0.9f;
+    private Collider2D playerCollider;
     private Rigidbody2D enemyRb;
     private Vector2 moveDirection;
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
@@ -29,6 +30,7 @@ public class EnemyController : MonoBehaviour
         }
         if (player != null)
         {
+            playerCollider = player.GetComponent<Collider2D>();
             playerHealth = player.GetComponent<PlayerHealth>();
         }
     }
@@ -55,7 +57,7 @@ public class EnemyController : MonoBehaviour
             lastSeenPosition = player.position;
             hasLastSeenPosition = true;
 
-            Vector2 toPlayer = lastSeenPosition - enemyRb.position;
+            Vector2 toPlayer = (Vector2)playerCollider.bounds.center - enemyRb.position;
 
             if (toPlayer.magnitude <= stopDistance)
             {

@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -8,7 +9,7 @@ public class PlayerController : MonoBehaviour
     public float runMultiplier = 1.8f;
     [SerializeField] private float knockbackDuration = 0.2f;
     private bool isKnockedBack = false;
-    private bool isRunning = false;
+    private bool isDashing = false;
     private Vector2 movementDirection;
     public Vector2 FacingDirection { get; private set; } = Vector2.down;
 
@@ -19,14 +20,13 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        
 
         movementDirection = new Vector2(
         Input.GetAxisRaw("Horizontal"),
         Input.GetAxisRaw("Vertical")
         ).normalized;
 
-        isRunning = Input.GetKey(KeyCode.LeftShift);
+        isDashing = Input.GetKey(KeyCode.LeftShift);
 
         if (movementDirection != Vector2.zero)
         {
@@ -42,7 +42,12 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        float currentSpeed = isRunning ? moveSpeed * runMultiplier : moveSpeed;
+        if (isDashing)
+        {
+            playerRb.linearVelocity = new Vector2(0, 2);
+        }
+
+        float currentSpeed = moveSpeed;
         playerRb.linearVelocity = movementDirection * currentSpeed;
     }
 

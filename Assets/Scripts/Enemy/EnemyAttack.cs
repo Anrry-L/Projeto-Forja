@@ -14,7 +14,6 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private Vector2 attackSize = new Vector2(1f, 1f);
     [SerializeField] private float idleTime = 1f;
     [SerializeField] private float attackTime = 0.7f;
-    [SerializeField] private BoxCollider2D playerHitBox;
     private EnemyController controller;
     private SpriteRenderer spriteR;
 
@@ -40,9 +39,13 @@ public class EnemyAttack : MonoBehaviour
         isAttacking = true;
         controller.CanMove = false;
 
-        spriteR.color = Color.yellow;
-        yield return new WaitForSeconds(attackTime);
-        spriteR.color = Color.white;
+        for (float i = 0; i < attackTime; i += yellowBlinkTime * 2)
+        {
+            spriteR.color = Color.yellow;
+            yield return new WaitForSeconds(yellowBlinkTime);
+            spriteR.color = Color.white;
+            yield return new WaitForSeconds(yellowBlinkTime);
+        }
         
         Attack();
 
@@ -70,13 +73,9 @@ public class EnemyAttack : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            if (hit.TryGetComponent(out playerHitBox))
+            if (hit is BoxCollider2D && hit.TryGetComponent(out PlayerHealth playerHealth))
             {
-                Debug.Log("Encostou no box collider2d do player");
-                if (hit.TryGetComponent(out PlayerHealth playerHealth))
-                {
-                    return playerHealth;
-                }
+                return playerHealth;
             }
         }
         return null;
