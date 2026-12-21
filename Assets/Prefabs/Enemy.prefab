@@ -56,7 +56,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   stopDistance: 1.12
-  stunnedDuration: 1.5
+  stunnedDuration: 0
 --- !u!114 &3792168764398995427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,7 +70,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   redBlinkTime: 0.7
-  life: 20
+  life: 5
 --- !u!114 &2377362766100572862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86,7 +86,6 @@ MonoBehaviour:
   attackCooldown: 1
   knockbackSpeed: 25
   yellowBlinkTime: 0.07
-  stunnedDuration: 0.4
   attackDamage: 1
   playerLayer:
     serializedVersion: 2

@@ -6,12 +6,19 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] private float redBlinkTime;
     [SerializeField] private int life = 5;
+    public bool IsDead { get; private set; } = false;
+    private float timeToDestroy = 1f;
+    private BoxCollider2D enemyCollider;
+    private Rigidbody2D enemyRb;
     private EnemyController controllerEnemy;
     private EnemyAttack attackEnemy;
     private SpriteRenderer spriteR;
+    
 
     private void Awake()
     {
+        enemyCollider = GetComponent<BoxCollider2D>();
+        enemyRb = GetComponent<Rigidbody2D>();
         attackEnemy = GetComponent<EnemyAttack>();
         controllerEnemy = GetComponent<EnemyController>();
         spriteR = GetComponent<SpriteRenderer>();
@@ -47,12 +54,48 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
+    private IEnumerator deathRoutine()
+    {
+        if (spriteR != null)
+        {
+            spriteR.flipY = true;
+        }
 
+        yield return new WaitForSeconds(timeToDestroy);
+        Destroy(gameObject);
+    }
 
     private void Die()
     {
+        if (IsDead)
+        {
+            return;
+        }
+
         Debug.Log("Inimigo morreu!");
 
-        Destroy(gameObject);
+        IsDead = true;
+
+        if (enemyCollider != null)
+        {
+            enemyCollider.enabled = false;
+        }
+
+        if (controllerEnemy != null)
+        {
+            controllerEnemy.enabled = false;
+        }
+
+        if (attackEnemy != null)
+        {
+            attackEnemy.enabled = false;
+        }
+
+        if (enemyRb != null)
+        {
+            enemyRb.linearVelocity = Vector2.zero;
+        }
+
+        StartCoroutine(deathRoutine());
     }
 }
