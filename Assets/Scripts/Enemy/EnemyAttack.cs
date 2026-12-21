@@ -17,7 +17,6 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private float attackTime = 0.7f;
     private EnemyController controller;
     private SpriteRenderer spriteR;
-    private EnemyHealth enemyHealth;
 
     public void CancelAttack()
     {
@@ -35,7 +34,6 @@ public class EnemyAttack : MonoBehaviour
 
     void Start()
     {
-        enemyHealth = GetComponent<EnemyHealth>();
         controller = GetComponent<EnemyController>();
         enemyRb = GetComponent<Rigidbody2D>();
         spriteR = GetComponent<SpriteRenderer>();

@@ -56,7 +56,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   stopDistance: 1.12
-  stunnedDuration: 0
+  stunnedDuration: 0.5
 --- !u!114 &3792168764398995427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,7 +69,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e23af586896ae9440a31d2bc7744d31c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  redBlinkTime: 0.7
+  redBlinkTime: 0.15
   life: 5
 --- !u!114 &2377362766100572862
 MonoBehaviour:

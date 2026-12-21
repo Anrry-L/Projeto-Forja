@@ -6,8 +6,8 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] private float redBlinkTime;
     [SerializeField] private int life = 5;
+    [SerializeField] private float timeToDestroy = 1f;
     public bool IsDead { get; private set; } = false;
-    private float timeToDestroy = 1f;
     private BoxCollider2D enemyCollider;
     private Rigidbody2D enemyRb;
     private EnemyController controllerEnemy;
@@ -54,7 +54,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    private IEnumerator deathRoutine()
+    private IEnumerator DeathRoutine()
     {
         if (spriteR != null)
         {
@@ -96,6 +96,6 @@ public class EnemyHealth : MonoBehaviour
             enemyRb.linearVelocity = Vector2.zero;
         }
 
-        StartCoroutine(deathRoutine());
+        StartCoroutine(DeathRoutine());
     }
 }

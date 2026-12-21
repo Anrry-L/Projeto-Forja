@@ -90,17 +90,6 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        if (player == null || playerHealth == null || !CanMove || playerHealth.IsDead)
-        {
-            enemyRb.linearVelocity = Vector2.zero;
-            return;
-        }
-        if (IsKnockedBack)
-        {
-            return;
-        }
-
-
         if (CanSeePlayer())
         {
             lastSeenPosition = player.position;
