@@ -8,10 +8,13 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private int attackDamage = 1;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private float attackDistance = 0.8f;
+    [SerializeField] private float knockbackSpeed = 0.3f;
+    private Rigidbody2D playerRb;
     private PlayerController controller;
 
     private void Awake()
     {
+        playerRb = GetComponent<Rigidbody2D>();
         controller = GetComponent<PlayerController>();
     }
 
@@ -39,7 +42,8 @@ public class PlayerAttack : MonoBehaviour
         {
             if (hit.TryGetComponent(out EnemyHealth enemyHealth))
             {
-                enemyHealth.TakeDamage(attackDamage);
+                Vector2 direction = ((Vector2)enemyHealth.transform.position - playerRb.position).normalized;
+                enemyHealth.TakeDamage(attackDamage, direction * knockbackSpeed);
             }
         }
     }

@@ -7,6 +7,7 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private float knockbackSpeed = 1f;
     [SerializeField] private float yellowBlinkTime = 0.03f;
     private Rigidbody2D enemyRb;
+    private Coroutine attackRoutine;
     private bool isAttacking = false;
     [SerializeField] private int attackDamage = 1;
     [SerializeField] private LayerMask playerLayer;
@@ -16,6 +17,20 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private float attackTime = 0.7f;
     private EnemyController controller;
     private SpriteRenderer spriteR;
+
+    public void CancelAttack()
+    {
+        if (attackRoutine != null)
+        {
+            StopCoroutine(attackRoutine);
+            attackRoutine = null;
+        }
+
+        // desfaz o que o ataque deixou pela metade
+        isAttacking = false;
+        controller.CanMove = true;
+        spriteR.color = Color.white;
+    }
 
     void Start()
     {
@@ -28,9 +43,9 @@ public class EnemyAttack : MonoBehaviour
     {
         PlayerHealth player = FindPlayer();
 
-        if (!isAttacking && player != null && !player.IsDead)
+        if (!isAttacking && !controller.IsStunned && player != null && !player.IsDead)
         {
-            StartCoroutine(AttackRoutine());
+            attackRoutine = StartCoroutine(AttackRoutine());   // guarda o ataque de verdade
         }
     }
 
@@ -46,7 +61,7 @@ public class EnemyAttack : MonoBehaviour
             spriteR.color = Color.white;
             yield return new WaitForSeconds(yellowBlinkTime);
         }
-        
+
         Attack();
 
         yield return new WaitForSeconds(idleTime);
@@ -56,15 +71,16 @@ public class EnemyAttack : MonoBehaviour
         isAttacking = false;
     }
 
+
     private void Attack()
     {
-        PlayerHealth target = FindPlayer();
+            PlayerHealth target = FindPlayer();
 
-        if (target != null)
-        {
-            Vector2 direction = ((Vector2)target.transform.position - enemyRb.position).normalized;
-            target.TakeDamage(attackDamage, direction * knockbackSpeed);
-        }
+            if (target != null)
+            {
+                Vector2 direction = ((Vector2)target.transform.position - enemyRb.position).normalized;
+                target.TakeDamage(attackDamage, direction * knockbackSpeed);
+            }
     }
 
     private PlayerHealth FindPlayer()

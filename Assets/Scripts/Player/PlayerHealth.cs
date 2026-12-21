@@ -14,7 +14,7 @@ public class PlayerHealth : MonoBehaviour
     private bool isInvincible = false;
 
     // 1. Campos: existem enquanto o objeto existir
-    private PlayerController controller;
+    private PlayerController controllerPlayer;
     private SpriteRenderer spriteR;
     private Animator animator;
     private PlayerAttack playerAttack;
@@ -25,7 +25,7 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         playerAttack = GetComponent<PlayerAttack>();
-        controller = GetComponent<PlayerController>();
+        controllerPlayer = GetComponent<PlayerController>();
         spriteR = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
     }
@@ -77,7 +77,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage, Vector2 knockback)
     {
-        if (IsDead || damage <= 0 || isInvincible || controller.IsDashing)
+        if (IsDead || damage <= 0 || isInvincible || controllerPlayer.IsDashing)
         {
             return;
         }
@@ -93,7 +93,7 @@ public class PlayerHealth : MonoBehaviour
         }
         else
         {
-            controller.ApplyKnockback(knockback);
+            controllerPlayer.ApplyKnockback(knockback);
             StartCoroutine(InvincibilityRoutine());
         }
     }
@@ -123,9 +123,9 @@ public class PlayerHealth : MonoBehaviour
         IsDead = true;
         Debug.Log("Player morreu!");
 
-        if (controller != null)
+        if (controllerPlayer != null)
         {
-            controller.enabled = false;
+            controllerPlayer.enabled = false;
         }
 
         if (spriteR != null)
