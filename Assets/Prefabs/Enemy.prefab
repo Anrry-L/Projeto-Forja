@@ -71,6 +71,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   redBlinkTime: 0.15
   life: 5
+  timeToDestroy: 1
 --- !u!114 &2377362766100572862
 MonoBehaviour:
   m_ObjectHideFlags: 0

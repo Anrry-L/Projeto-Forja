@@ -13,15 +13,22 @@ public class EnemyHealth : MonoBehaviour
     private EnemyController controllerEnemy;
     private EnemyAttack attackEnemy;
     private SpriteRenderer spriteR;
+    private GameManager gameManager;
     
 
     private void Awake()
     {
+        gameManager = FindAnyObjectByType<GameManager>();
         enemyCollider = GetComponent<BoxCollider2D>();
         enemyRb = GetComponent<Rigidbody2D>();
         attackEnemy = GetComponent<EnemyAttack>();
         controllerEnemy = GetComponent<EnemyController>();
         spriteR = GetComponent<SpriteRenderer>();
+
+        if (gameManager != null)
+        {
+            gameManager.RegisterEnemy();
+        }
     }
 
     private IEnumerator RedBlinkRoutine()
@@ -75,6 +82,11 @@ public class EnemyHealth : MonoBehaviour
         Debug.Log("Inimigo morreu!");
 
         IsDead = true;
+
+        if (gameManager != null)
+        {
+            gameManager.EnemyDied();
+        }
 
         if (enemyCollider != null)
         {
