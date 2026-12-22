@@ -55,7 +55,11 @@ public class PlayerHealth : MonoBehaviour
 
         Time.timeScale = 0f;
         yield return new WaitForSecondsRealtime(redBlinkTime);
-        Time.timeScale = 1f;
+
+        if (gameManager != null && !gameManager.IsPaused)
+        {
+            Time.timeScale = 1f;
+        }
 
         for (float i = 0; i < invincibilityDuration; i += blinkTime * 2)
         {

@@ -20,6 +20,11 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0)
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.Space) && cooldownTimer <= 0)
         {
             Attack();
