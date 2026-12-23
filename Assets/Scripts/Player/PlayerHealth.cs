@@ -56,7 +56,7 @@ public class PlayerHealth : MonoBehaviour
         Time.timeScale = 0f;
         yield return new WaitForSecondsRealtime(redBlinkTime);
 
-        if (gameManager != null && !gameManager.IsPaused)
+        if (gameManager == null || !gameManager.IsPaused)
         {
             Time.timeScale = 1f;
         }

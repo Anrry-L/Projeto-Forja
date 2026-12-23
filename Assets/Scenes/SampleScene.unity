@@ -1081,11 +1081,11 @@ GameObject:
   - component: {fileID: 90211351}
   - component: {fileID: 90211352}
   - component: {fileID: 90211349}
+  - component: {fileID: 90211353}
   - component: {fileID: 90211343}
   - component: {fileID: 90211345}
   - component: {fileID: 90211348}
   - component: {fileID: 90211350}
-  - component: {fileID: 90211353}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
